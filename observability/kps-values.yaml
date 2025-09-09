@@ -1,0 +1,8 @@
+grafana:
+  adminPassword: admin
+  service:
+    type: LoadBalancer
+prometheus:
+  prometheusSpec:
+    scrapeInterval: 30s
+    evaluationInterval: 30s

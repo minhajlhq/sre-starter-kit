@@ -1,0 +1,24 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dev
+resources:
+  - ../../base
+patches:
+  - target:
+      kind: Deployment
+      name: demo-deploy
+    patch: |
+      - op: replace
+        path: /spec/replicas
+        value: 3
+  - target:
+      kind: Service
+      name: demo-svc
+    patch: |
+      - op: replace
+        path: /spec/ports/0/targetPort
+        value: 5678
+resources:
+  - rollout.yaml
+  - ingress.yaml
+  - hpa.yaml
